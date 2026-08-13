@@ -30,9 +30,12 @@ inherently dev artifacts and Chrome offers no better hook. Two consequences:
 
 1. **Alex's machines run a default-deny extension policy** (nix-config
    `hosts/macbook-air.nix` `ExtensionSettings`, `"*"` blocked — the brew-zap
-   analog): Load-unpacked is blocked ("Extension installation is blocked by
-   policy") until the extension's ID has an `allowed` entry there. You can't
-   load it first to learn the ID — compute it from the absolute source path
+   analog), and Chrome refuses Load-unpacked WHOLESALE under it — per-ID
+   `allowed` entries cannot authorize a new unpacked load; they only keep an
+   already-loaded one alive. Installing therefore uses the AIRLOCK in that
+   file: set `lockdown = false` → switch + restart Chrome → Load unpacked →
+   add the extension's `allowed` entry → `lockdown = true` → switch +
+   restart. The entry's ID is computed from the absolute source path
    (SHA-256, first 32 hex, digits remapped to a–p):
    ```bash
    python3 -c "import hashlib;p='/abs/path/to/extension';print(hashlib.sha256(p.encode()).hexdigest()[:32].translate(str.maketrans('0123456789abcdef','abcdefghijklmnop')))"
