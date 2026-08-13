@@ -30,11 +30,17 @@ inherently dev artifacts and Chrome offers no better hook. Two consequences:
 
 1. **Alex's machines run a default-deny extension policy** (nix-config
    `hosts/macbook-air.nix` `ExtensionSettings`, `"*"` blocked — the brew-zap
-   analog): before Load-unpacked will work, the extension's ID needs an
-   `allowed` entry there. Unpacked IDs derive from the absolute source path
-   (load it once, copy the ID from chrome://extensions; a moved dir mints a
-   new ID). Policy auto-install does NOT work for unpacked — store-published
-   only.
+   analog): Load-unpacked is blocked ("Extension installation is blocked by
+   policy") until the extension's ID has an `allowed` entry there. You can't
+   load it first to learn the ID — compute it from the absolute source path
+   (SHA-256, first 32 hex, digits remapped to a–p):
+   ```bash
+   python3 -c "import hashlib;p='/abs/path/to/extension';print(hashlib.sha256(p.encode()).hexdigest()[:32].translate(str.maketrans('0123456789abcdef','abcdefghijklmnop')))"
+   ```
+   A moved dir mints a new ID (recompute + update the entry). If the manifest
+   pins a `"key"`, the ID derives from that key instead and is
+   path-independent. Policy auto-install does NOT work for unpacked —
+   store-published only.
 2. **Every install is a manual step and MUST be documented in nix-config's
    `MANUAL-macbook-air.md`** (Chrome load-unpacked bullet) so a fresh machine
    knows to redo it.
