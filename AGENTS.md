@@ -26,11 +26,18 @@ dev-mode is the ONLY install path:
 
 The loaded path points at this working clone — a deliberate exception to the
 "never run from a working tree" rule, because unpacked extensions are
-inherently dev artifacts and Chrome offers no better hook. Consequence:
-**every install is a manual step and MUST be documented in nix-config's
-`MANUAL-macbook-air.md`** (Chrome load-unpacked bullet) so a fresh machine
-knows to redo it. Policy force-install (the nix `ExtensionInstallForcelist`
-block) does NOT work for unpacked extensions — store-published only.
+inherently dev artifacts and Chrome offers no better hook. Two consequences:
+
+1. **Alex's machines run a default-deny extension policy** (nix-config
+   `hosts/macbook-air.nix` `ExtensionSettings`, `"*"` blocked — the brew-zap
+   analog): before Load-unpacked will work, the extension's ID needs an
+   `allowed` entry there. Unpacked IDs derive from the absolute source path
+   (load it once, copy the ID from chrome://extensions; a moved dir mints a
+   new ID). Policy auto-install does NOT work for unpacked — store-published
+   only.
+2. **Every install is a manual step and MUST be documented in nix-config's
+   `MANUAL-macbook-air.md`** (Chrome load-unpacked bullet) so a fresh machine
+   knows to redo it.
 
 ## Conventions
 
