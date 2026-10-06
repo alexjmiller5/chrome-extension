@@ -16,6 +16,19 @@ bootstraps unattended, use that instead.
 
 ## Install / dev loop
 
+**User loads unpacked by default.** The agent prepares and verifies the extension
+files, enables installation through the declared machine policy when needed,
+refreshes Chrome's policies, and then gives the user the exact folder path.
+Ask the user to choose **Load unpacked** and report when loading finishes.
+The agent then verifies the installed version and behavior and restores any
+temporary installation-policy change. Keep an existing installation and its
+storage when updating; do not instruct the user to remove it first.
+
+Automate the native file picker only when the user has explicitly handed over
+uninterrupted desktop access and the browser will remain in the foreground.
+If the user or another agent is using the desktop, or focus changes during an
+attempt, hand the picker back to the user instead of repeatedly fighting focus.
+
 Chrome removed the `--load-extension` flag in branded builds (137+), so
 dev-mode is the ONLY install path:
 
