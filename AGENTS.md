@@ -69,6 +69,10 @@ inherently dev artifacts and Chrome offers no better hook. Two consequences:
 - Version bumps are cosmetic here (nothing consumes them) but keep
   `manifest.json` version moving with meaningful changes anyway — it's the
   only version signal Chrome shows.
+- **Version label**: any popup or options page shows the public version in
+  small muted text in its footer, read at run time from
+  `chrome.runtime.getManifest().version` (`manifest.json` is the single
+  version source) - never a hardcoded copy, no build or environment details.
 
 ## New-project checklist (delete this section when done)
 
