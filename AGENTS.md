@@ -42,7 +42,7 @@ The loaded path points at this working clone — a deliberate exception to the
 inherently dev artifacts and Chrome offers no better hook. Two consequences:
 
 1. **Alex's machines run a default-deny extension policy** (nix-config
-   `hosts/macbook-air.nix` `ExtensionSettings`, `"*"` blocked — the brew-zap
+   `hosts/macbook-air-chrome-policy.nix` `ExtensionSettings`, `"*"` blocked — the brew-zap
    analog), and Chrome refuses Load-unpacked WHOLESALE under it — per-ID
    `allowed` entries cannot authorize a new unpacked load; they only keep an
    already-loaded one alive. Installing therefore uses the AIRLOCK in that
@@ -83,7 +83,7 @@ inherently dev artifacts and Chrome offers no better hook. Two consequences:
 4. Add the extension to the `chrome-load-unpacked` manual step's body in
    nix-config `hosts/macbook-air.nix`, then `just manual`.
 5. Repo: `git init && git add -A && git commit`, `gh repo create <name>
-   --private --source . --push`, then description + topics (repo-metadata
+   --<public|private, ask Alex> --source . --push`, then description + topics (repo-metadata
    skill).
-6. Register in the projects skill / Notion Projects DB if it's a real
-   project.
+6. Register it in the soma `projects` table and the `projects-map` skill if
+   it's a real project.
